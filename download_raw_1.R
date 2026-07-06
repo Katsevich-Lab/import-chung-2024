@@ -7,6 +7,6 @@ raw <- paste0(.get_config_path("LOCAL_CHUNG_2024_DATA_DIR"), "raw/")
 dir.create(raw, recursive = TRUE, showWarnings = FALSE)
 base <- "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE279nnn/GSE279498/suppl/"
 for (f in c("barcodes.tsv.gz", "features.tsv.gz", "matrix.mtx.gz")) {
-  download.file(paste0(base, "GSE279498_HKC045_", f), file.path(raw, f), mode = "wb")
+  download.file(paste0(base, "GSE279498_HKC045_", f), paste0(raw, f), mode = "wb")
 }
 cat("downloaded HKC045 triplet ->", raw, "\n")
